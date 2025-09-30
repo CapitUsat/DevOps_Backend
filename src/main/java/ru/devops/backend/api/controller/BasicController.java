@@ -29,5 +29,15 @@ public class BasicController {
         }
     }
 
+    @GetMapping("/get")
+    public ResponseEntity<String> getData() {
+        try {
+            String data = Files.readString(path);
+            return ResponseEntity.ok(data);
+        } catch (IOException e) {
+            return ResponseEntity.status(500).body("Error reading data");
+        }
+    }
+
 
 }
